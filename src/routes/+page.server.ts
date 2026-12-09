@@ -1,7 +1,7 @@
-import { db } from '#lib/mongo';
+import type { PageServerLoad } from './$types';
 
-export async function load() {
-  const count = await db.collection('test').countDocuments();
-  console.log('Mongo connected! test docs:', count);
-  return {};
-}
+export const load: PageServerLoad = async ({ locals }) => {
+  return {
+    user: locals.user ? { name: locals.user.name, email: locals.user.email } : null
+  };
+};
