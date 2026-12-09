@@ -1,17 +1,33 @@
 <script lang="ts">
   import { authClient } from '#lib/auth.client.js';
-  let { data } = $props();
+
+  let loading = $state(false);
+
+  async function signIn() {
+    loading = true;
+    await authClient.signIn.social({ provider: 'github', callbackURL: '/todos' });
+  }
 </script>
 
-<h1>Kane's To-Do App</h1>
+<main>
+  <h1>Kane's To-Do App</h1>
+  <p>Simple tracking of task that are buggying you</p>
 
-{#if data.user}
-  <p>Logged in as {data.user.name} ({data.user.email})</p>
-  <button onclick={async () => { await authClient.signOut(); location.reload(); }}>
-    Sign out
+  <button onclick={signIn} disabled={loading}>
+    {loading ? 'Redirecting to GitHub…' : 'Sign in with GitHub'}
   </button>
-{:else}
-  <button onclick={() => authClient.signIn.social({ provider: 'github', callbackURL: '/' })}>
-    Sign in with GitHub
-  </button>
-{/if}
+</main>
+
+<style>
+  main {
+    max-width: 32rem;
+    margin: 6rem auto;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+  }
+  button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+</style>
