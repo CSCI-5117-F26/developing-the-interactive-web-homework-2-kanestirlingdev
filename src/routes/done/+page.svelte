@@ -13,8 +13,7 @@
   <p>Nothing completed... get to doing!</p>
 {/each}
 
-<a href="/todos">Back to my to-dos</a>
 
 <style>
-  .one-line { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .one-line { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
 </style>

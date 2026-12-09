@@ -25,8 +25,6 @@
   <p>You need to add a TASK!!</p>
 {/each}
 
-<a href="/done">View done items</a>
-
 <style>
   .one-line { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
 </style>
