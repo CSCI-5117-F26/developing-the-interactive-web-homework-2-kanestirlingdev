@@ -9,25 +9,10 @@
   }
 </script>
 
-<main>
-  <h1>Kane's To-Do App</h1>
-  <p>Simple tracking of task that are buggying you</p>
-
-  <button onclick={signIn} disabled={loading}>
-    {loading ? 'Redirecting to GitHub…' : 'Sign in with GitHub'}
+<div class="has-text-centered mt-6">
+  <h1 class="title is-1">Kane's To-Do App</h1>
+  <p class="subtitle">Simple tracking of tasks that are bugging you</p>
+  <button class="button is-primary is-medium" class:is-loading={loading} onclick={signIn}>
+    Sign in with GitHub
   </button>
-</main>
-
-<style>
-  main {
-    max-width: 32rem;
-    margin: 6rem auto;
-    text-align: center;
-    font-family: system-ui, sans-serif;
-  }
-  button {
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-    cursor: pointer;
-  }
-</style>
+</div>

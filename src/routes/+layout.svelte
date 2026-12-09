@@ -11,27 +11,20 @@
 </script>
 
 {#if data.user}
-  <header>
-    <a class="brand" href="/todos">Kane's To-Do App</a>
-    <nav>
-      <a href="/todos">To-Do</a>
-      <a href="/done">Done</a>
-    </nav>
-    <div class="user">
-      <span>{data.user.name}</span>
-      <button onclick={logOut}>Log out</button>
+  <nav class="navbar has-shadow">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="/todos"><strong>Kane's To-Do App</strong></a>
+      <a class="navbar-item" href="/todos">To-Do</a>
+      <a class="navbar-item" href="/done">Done</a>
+      <div class="navbar-item">
+        <button class="button is-small" onclick={logOut}>Log out</button>
+      </div>
     </div>
-  </header>
+  </nav>
 {/if}
 
-<main>
-  {@render children()}
-</main>
-
-<style>
-  header { display: flex; align-items: center; gap: 1.5rem; padding: 0.75rem 1.5rem; border-bottom: 1px solid #ddd; font-family: system-ui, sans-serif; }
-  .brand { font-weight: bold; text-decoration: none; color: inherit; }
-  nav { display: flex; gap: 1rem; }
-  .user { margin-left: auto; display: flex; gap: 0.75rem; align-items: center; }
-  main { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
-</style>
+<section class="section">
+  <div class="container">
+    {@render children()}
+  </div>
+</section>
