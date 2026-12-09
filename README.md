@@ -21,4 +21,8 @@ https://kanestirlingdev-todo.vercel.app/
 
 ## Any Extra Notes?
 
-Fill in this with anything else you would like us to know about your submission.
+- Login flow uses GitHub single sign-on through BetterAuth.
+- A navbar provides the links between /todos and /done (and back to /todos from /todo/:id).
+- /todo/:id is opened by clicking an item on /todos or /done.
+- Added an undo feature on /todo/:id because I like that feature in Trello.
+- Used Bulma for styling, with only the default colors due to time.
